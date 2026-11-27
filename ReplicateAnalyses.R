@@ -158,6 +158,7 @@ legend("bottomright", lty=c(1,2),col=c("blue", "red"), c("1:1 line", "OLS regres
 mtext("a",cex=1.4, side = 3, adj = -0.1, line = 0.35,font=2)
 
 ##########################################
+
 # Match area values in the vector of total area in SBTN data to Parties that reported A.2
 id2 <- match(names(Resid.calc),names(total))
 
@@ -166,6 +167,7 @@ plot(as.numeric(total)[id2]/1e9,as.numeric(Resid.calc),  pch=16, col=rgb(0.2,0.4
 xlab= expression(paste("Country surface area (1000 x km"^"2",")")), ylab="Model residuals", cex.axis=1.1,  cex.lab= 1.3,mgp=c(2.6,0.6,0))
 # Add horizontal axis
 abline(h=0)
+#text(as.numeric(total)[id2]/1e9,as.numeric(Resid.calc),names(Resid.calc),cex=0.5)
 
 # Quantile regression
 x.val <- as.numeric(total)[id2]/1e9
@@ -176,13 +178,10 @@ quant_reg_05 <- rq(y.val ~ x.val, tau = 0.05)
 quant_reg_95 <- rq(y.val ~ x.val, tau = 0.95)
 quant_reg_99 <- rq(y.val ~ x.val, tau = 0.99)
 # Add outer estimate
-abline(a=quant_reg_01$coefficients[1], b=quant_reg_01$coefficients[2], lty=3, col="darkgrey")
 abline(a=quant_reg_05$coefficients[1], b=quant_reg_05$coefficients[2], lty=2, col="darkgrey")
 abline(a=quant_reg_95$coefficients[1], b=quant_reg_95$coefficients[2], lty=2, col="darkgrey")
-abline(a=quant_reg_99$coefficients[1], b=quant_reg_99$coefficients[2], lty=3, col="darkgrey")
-
-# Add legend
-legend("bottomright", lty=c(2,3),col="darkgrey", c("0.1 & 0.99 Quantiles", "0.05 & 0.95 Quantiles"))
+text(5000,-0.185,"0.05 Quantile",col="grey", srt=24,cex=0.95)
+text(5000,0.135,"0.95 Quantile",col="grey", srt=-19,cex=0.95)
 # Label panel
 mtext("b",cex=1.4, side = 3, adj = -0.1, line = 0.35,font=2)
 
