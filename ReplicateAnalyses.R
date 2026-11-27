@@ -185,7 +185,7 @@ text(5000,0.135,"0.95 Quantile",col="grey", srt=-19,cex=0.95)
 # Label panel
 mtext("b",cex=1.4, side = 3, adj = -0.1, line = 0.35,font=2)
 
-par(mai=c(0.6,1.05,0.4,0.15))
+par(mai=c(0.6,1.1,0.4,0.15))
 Data_cat <- factor( GBF$Data.Type[index] , 
   levels=rev(c("Ecosystem accounts", "Ecosystem map", "Forest cover", "Land cover", 
     "Mixed sources", "Unclear")))
@@ -193,16 +193,18 @@ Data_cat <- factor( GBF$Data.Type[index] ,
 boxplot(as.numeric(Resid.calc)~Data_cat, outline=F, frame=F,horizontal=T,las=1, ylim=c(-0.4,0.4),log="",lty=1,ylab="", 
         cex.axis=1.1,  cex.lab= 1.3,mgp=c(2.6,0.6,0), xlab= "Model residuals", col="cornsilk")
 
-# Add poiunts for individual protectedd areas
+# Add poiunts for individual countries
 stripchart(as.numeric(Resid.calc)~Data_cat,
            method = "jitter",jitter=0.2, 
            pch = 16, cex=1.5 , 
            col = rgb(0.2,0.4,0.5,0.6),  
            vertical = FALSE,   
            add = TRUE)
+
 abline(v=0,lty=2); box()
 mtext("c",cex=1.4, side = 3, adj = -0.1, line = 0.35,font=2)
-text (0.18,2,"*",cex=3, col="black")
+
+text (0.18,2,"*",cex=3, col="red")
 text (0.32,1,"*",cex=3, col="black")
 dev.off()
 
